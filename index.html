@@ -1,1 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f3ef">
+<title>THE NAILS LOUNGE</title>
 
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#f8f3ef;color:#403632;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+header{
+ padding:28px 22px 22px;text-align:center;
+ background:#eee2dc;
+}
+.logo{font-size:12px;letter-spacing:5px;color:#987b70}
+h1{font-family:Georgia,serif;font-size:30px;font-weight:400;
+ letter-spacing:2px;margin:12px 0 7px}
+.subtitle{font-size:12px;color:#8c7770;letter-spacing:2px}
+main{max-width:520px;margin:auto;padding:25px 20px 50px}
+.intro{text-align:center;margin:15px 0 30px}
+.intro h2{font-family:Georgia,serif;font-size:25px;font-weight:400}
+.intro p{font-size:13px;color:#8d7c75;line-height:1.6}
+.section-title{
+ font-family:Georgia,serif;font-size:23px;font-weight:400;
+ margin:30px 0 16px
+}
+.service{
+ background:#fff;border:1px solid #eee4df;border-radius:15px;
+ padding:17px;margin-bottom:10px;display:flex;
+ justify-content:space-between;align-items:center;gap:12px;
+}
+.service-name{font-size:14px}
+.price{font-size:14px;color:#98766b;white-space:nowrap}
+.note{font-size:12px;color:#988982;line-height:1.6;margin-top:12px}
+.booking{
+ background:#fff;border-radius:18px;padding:20px;
+ border:1px solid #eee4df
+}
+label{display:block;font-size:12px;color:#88766e;margin:16px 0 7px}
+input,select{
+ width:100%;padding:14px;border:1px solid #e8dcd5;
+ border-radius:10px;background:#fcfaf9;color:#403632;
+ font-size:14px;outline:none
+}
+button{
+ width:100%;border:0;border-radius:12px;padding:16px;
+ background:#a98579;color:white;font-size:14px;
+ letter-spacing:1px;margin-top:22px
+}
+footer{text-align:center;padding:25px;color:#a18e85;font-size:11px;letter-spacing:2px}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">BEAUTY • CARE • STYLE</div>
+ <h1>THE NAILS LOUNGE</h1>
+ <div class="subtitle">NAIL STUDIO</div>
+</header>
+
+<main>
+ <div class="intro">
+  <h2>Красота в деталях</h2>
+  <p>Добро пожаловать в THE NAILS LOUNGE.<br>
+  Время уделить внимание себе.</p>
+ </div>
+
+ <h2 class="section-title">Услуги и цены</h2>
+
+ <div class="service"><span class="service-name">Аппаратный маникюр</span><span class="price">600 ₽</span></div>
+ <div class="service"><span class="service-name">Покрытие гель-лак</span><span class="price">1 200 ₽</span></div>
+ <div class="service"><span class="service-name">Наращивание</span><span class="price">2 200 ₽</span></div>
+ <div class="service"><span class="service-name">Перенаращивание</span><span class="price">2 200 ₽</span></div>
+ <div class="service"><span class="service-name">Коррекция</span><span class="price">1 800 ₽</span></div>
+ <div class="service"><span class="service-name">Снятие покрытия</span><span class="price">500 ₽</span></div>
+
+ <p class="note">Дизайн любой сложности — 250 ₽ за всю работу.<br>
+ Маникюр и покрытие оплачиваются отдельно.</p>
+
+ <h2 class="section-title" id="booking">Запись онлайн</h2>
+ <div class="booking">
+  <label>Выберите услугу</label>
+  <select id="service">
+   <option value="">Выберите услугу</option>
+   <option>Аппаратный маникюр</option>
+   <option>Покрытие гель-лак</option>
+   <option>Наращивание</option>
+   <option>Перенаращивание</option>
+   <option>Коррекция</option>
+   <option>Снятие покрытия</option>
+  </select>
+
+  <label>Ваше имя</label>
+  <input id="name" placeholder="Как к вам обращаться">
+
+  <label>Номер телефона</label>
+  <input id="phone" type="tel" placeholder="+7">
+
+  <label>Пожелания к записи</label>
+  <input id="comment" placeholder="Например, дизайн или длина">
+
+  <button onclick="bookingMessage()">ПЕРЕЙТИ К ЗАПИСИ</button>
+  <p class="note">Выбор даты и свободного времени появится после подключения расписания мастера.</p>
+ </div>
+</main>
+
+<footer>THE NAILS LOUNGE · 2027</footer>
+
+<script>
+function bookingMessage(){
+ const service=document.getElementById('service').value;
+ const name=document.getElementById('name').value.trim();
+ const phone=document.getElementById('phone').value.trim();
+
+ if(!service||!name||!phone){
+  alert('Заполните услугу, имя и номер телефона.');
+  return;
+ }
+
+ alert('Внешний вид приложения готов! На следующем этапе подключим отправку заявки мастеру и календарь записи.');
+}
+</script>
+</body>
+</html>
