@@ -111,17 +111,52 @@ footer{text-align:center;padding:25px;color:#a18e85;font-size:11px;letter-spacin
 <footer>THE NAILS LOUNGE · 2027</footer>
 
 <script>
-function bookingMessage(){
- const service=document.getElementById('service').value;
- const name=document.getElementById('name').value.trim();
- const phone=document.getElementById('phone').value.trim();
+const API_URL = "https://script.google.com/macros/s/AKfycbw6e8YGAIuVCPyOMsCFJ6o4GZ3Z23sHcx7QBaSIfmO5RubgNOQDjSBR5MH9LHsb5lq1/exec";
 
- if(!service||!name||!phone){
-  alert('Заполните услугу, имя и номер телефона.');
-  return;
- }
+async function bookingMessage() {
+  const button = document.querySelector(".booking button");
 
- alert('Внешний вид приложения готов! На следующем этапе подключим отправку заявки мастеру и календарь записи.');
+  const service = document.getElementById("service").value;
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const comment = document.getElementById("comment").value.trim();
+
+  if (!service || !name || !phone) {
+    alert("Заполните услугу, имя и номер телефона.");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "ОТПРАВЛЯЕМ...";
+
+  try {
+    await fetch(API_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        name: name,
+        phone: phone,
+        service: service,
+        comment: comment
+      })
+    });
+
+    alert("Заявка отправлена! Мастер свяжется с вами для подтверждения записи.");
+
+    document.getElementById("name").value = "";
+    document.getElementById("phone").value = "";
+    document.getElementById("service").value = "";
+    document.getElementById("comment").value = "";
+
+  } catch (error) {
+    alert("Не удалось отправить заявку. Проверьте интернет и попробуйте ещё раз.");
+  }
+
+  button.disabled = false;
+  button.textContent = "ПЕРЕЙТИ К ЗАПИСИ";
 }
 </script>
 </body>
